@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e7ee">
+  <title>С Днём Рождения</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d9899e' d='M16 27s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-scene="envelope">
+  <div class="sky" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="mote mote-1">♥</span>
+    <span class="mote mote-2">✦</span>
+    <span class="mote mote-3">♥</span>
+    <span class="mote mote-4">✦</span>
+    <span class="mote mote-5">♥</span>
+    <span class="mote mote-6">✦</span>
+    <span class="mote mote-7">♥</span>
+    <span class="mote mote-8">✧</span>
+  </div>
+
+  <div class="player" id="player" role="region" aria-label="Музыка">
+    <button type="button" class="player-btn" id="player-toggle" aria-pressed="false" aria-label="Включить музыку">
+      <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M8 5.4v13.2L19 12 8 5.4z"/>
+      </svg>
+      <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/>
+      </svg>
+    </button>
+    <div class="player-copy">
+      <p class="player-title" lang="en">A little melody for you <span aria-hidden="true">❤️</span></p>
+      <p class="player-hint" id="player-hint" hidden></p>
+    </div>
+    <div class="eq" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <audio id="birthday-audio" preload="metadata" loop src="assets/audio/birthday-song.mp3"></audio>
+  </div>
+
+  <main class="stage">
+    <section class="scene scene-envelope is-active" data-scene="envelope" aria-label="Конверт">
+      <div class="scene-inner">
+        <p class="lead">У меня для тебя кое-что есть...</p>
+        <button type="button" class="envelope-btn" id="envelope-btn" aria-expanded="false" aria-label="Открыть конверт">
+          <span class="envelope-float">
+            <span class="envelope" id="envelope">
+              <span class="shell"></span>
+              <span class="mini-letter" aria-hidden="true"></span>
+              <span class="pocket"></span>
+              <span class="flap">
+                <span class="flap-face flap-front"></span>
+                <span class="flap-face flap-back"></span>
+                <span class="seal" aria-hidden="true">♥</span>
+              </span>
+            </span>
+          </span>
+        </button>
+        <p class="hint hint-pulse" id="envelope-hint">Нажми, чтобы открыть</p>
+      </div>
+    </section>
+
+    <section class="scene scene-letter" data-scene="letter" aria-label="Поздравление">
+      <div class="scene-inner">
+        <article class="letter-card pop">
+          <h1 class="title reveal" style="--d: 0.15s" tabindex="-1">С Днём Рождения! <span class="emoji" aria-hidden="true">❤️</span></h1>
+          <div class="ornament reveal" style="--d: 0.32s" aria-hidden="true"><span></span>♥<span></span></div>
+          <p class="reveal" style="--d: 0.48s">Сегодня особенный день, ведь именно в этот день появился на свет замечательный человек.</p>
+          <p class="reveal" style="--d: 0.72s">Желаю тебе бесконечного счастья, искренних улыбок, исполнения самых заветных желаний и множества прекрасных моментов.</p>
+          <p class="reveal" style="--d: 0.96s">Пусть каждый день будет наполнен любовью, теплом, радостью и приятными сюрпризами.</p>
+          <p class="reveal closing" style="--d: 1.2s">Оставайся такой же замечательной! <span class="emoji" aria-hidden="true">❤️</span></p>
+          <button type="button" class="btn reveal" style="--d: 1.5s" data-goto="cake">А теперь тебя ждёт кое-что ещё ✨</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene scene-cake" data-scene="cake" aria-label="Праздничный торт">
+      <div class="scene-inner cake-layout">
+        <h1 class="title reveal" style="--d: 0.1s" tabindex="-1">Загадай желание! <span class="emoji" aria-hidden="true">🎂</span></h1>
+        <div class="cake pop" id="cake" data-lit="5">
+          <span class="cake-glow" aria-hidden="true"></span>
+          <span class="float-bit bit-a" aria-hidden="true">♥</span>
+          <span class="float-bit bit-b" aria-hidden="true">✦</span>
+          <span class="float-bit bit-c" aria-hidden="true">♥</span>
+          <span class="float-bit bit-d" aria-hidden="true">✧</span>
+          <div class="candles">
+            <button type="button" class="candle" data-index="1" aria-label="Задуть свечу 1">
+              <span class="stick">
+                <span class="flame" aria-hidden="true"><span class="flame-core"></span></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="smoke smoke-b" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+              </span>
+            </button>
+            <button type="button" class="candle" data-index="2" aria-label="Задуть свечу 2">
+              <span class="stick">
+                <span class="flame" aria-hidden="true"><span class="flame-core"></span></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="smoke smoke-b" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+              </span>
+            </button>
+            <button type="button" class="candle" data-index="3" aria-label="Задуть свечу 3">
+              <span class="stick">
+                <span class="flame" aria-hidden="true"><span class="flame-core"></span></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="smoke smoke-b" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+              </span>
+            </button>
+            <button type="button" class="candle" data-index="4" aria-label="Задуть свечу 4">
+              <span class="stick">
+                <span class="flame" aria-hidden="true"><span class="flame-core"></span></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="smoke smoke-b" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+              </span>
+            </button>
+            <button type="button" class="candle" data-index="5" aria-label="Задуть свечу 5">
+              <span class="stick">
+                <span class="flame" aria-hidden="true"><span class="flame-core"></span></span>
+                <span class="smoke" aria-hidden="true"></span>
+                <span class="smoke smoke-b" aria-hidden="true"></span>
+                <span class="wick" aria-hidden="true"></span>
+              </span>
+            </button>
+          </div>
+          <div class="tiers">
+            <div class="tier tier-top">
+              <span class="cap"></span>
+              <span class="pearl q1"></span>
+              <span class="pearl q2"></span>
+              <span class="pearl q3"></span>
+              <span class="mini-heart h4">♥</span>
+            </div>
+            <div class="tier tier-mid">
+              <span class="cap">
+                <span class="drip md1"></span>
+                <span class="drip md2"></span>
+                <span class="drip md3"></span>
+              </span>
+              <span class="ribbon"></span>
+              <span class="bow" aria-hidden="true"></span>
+              <span class="mini-heart h1">♥</span>
+              <span class="mini-heart h2">♥</span>
+              <span class="mini-heart h3">♥</span>
+            </div>
+            <div class="tier tier-base">
+              <span class="cap">
+                <span class="drip d1"></span>
+                <span class="drip d2"></span>
+                <span class="drip d3"></span>
+                <span class="drip d4"></span>
+                <span class="drip d5"></span>
+              </span>
+              <span class="pearl p1"></span>
+              <span class="pearl p2"></span>
+              <span class="pearl p3"></span>
+              <span class="sprinkle sp1"></span>
+              <span class="sprinkle sp2"></span>
+            </div>
+          </div>
+          <div class="plate" aria-hidden="true"></div>
+        </div>
+        <p class="hint blow-hint" id="blow-hint">Нажми на свечи, чтобы задуть их</p>
+        <div class="wish" id="wish" aria-live="polite">
+          <p class="wish-text">Пусть все твои желания сбудутся! ✨</p>
+          <button type="button" class="btn" data-goto="finale">К финальному поздравлению ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene-finale" data-scene="finale" aria-label="Финальное поздравление">
+      <div class="finale-hearts" aria-hidden="true">
+        <span>♥</span><span>✦</span><span>♥</span><span>✧</span><span>♥</span><span>✦</span>
+      </div>
+      <div class="scene-inner">
+        <article class="finale-card pop">
+          <h1 class="title reveal" style="--d: 0.12s" tabindex="-1">С Днём Рождения! <span class="emoji" aria-hidden="true">❤️</span></h1>
+          <div class="ornament reveal" style="--d: 0.32s" aria-hidden="true"><span></span>♥<span></span></div>
+          <p class="reveal" style="--d: 0.5s">Пусть твоя жизнь будет похожа на сказку, в которой каждый новый день приносит счастье, любовь и маленькие чудеса.</p>
+          <p class="reveal" style="--d: 0.78s">Улыбайся чаще, мечтай смелее и никогда не переставай верить в чудеса!</p>
+          <p class="signature reveal" style="--d: 1.1s">С любовью ❤️</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <noscript>
+    <p class="noscript">Чтобы открытка ожила, включи JavaScript в браузере.</p>
+  </noscript>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
