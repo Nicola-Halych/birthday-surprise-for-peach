@@ -1302,3 +1302,43 @@ button,
     user-select: none;
     -webkit-user-select: none;
 }
+
+
+/* Mobile interaction polish: suppress the browser's blue tap flash everywhere. */
+html,
+html *,
+html *::before,
+html *::after {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Prevent accidental text selection on controls and their decorative contents. */
+button,
+button *,
+a,
+a *,
+[role="button"],
+[role="button"] *,
+input,
+label,
+.clickable,
+.clickable * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Keep keyboard focus visible, but don't show a focus ring after ordinary touch. */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+[role="button"]:focus:not(:focus-visible),
+input:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Make taps respond immediately without changing the existing visual animations. */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
