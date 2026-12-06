@@ -1284,3 +1284,21 @@ body[data-scene="finale"] {
   .player { top: 10px; right: 10px; width: min(330px, calc(100vw - 20px)); }
   .scene-finale .finale-card { background: rgba(75, 8, 39, .62); }
 }
+
+/* Убираем синюю подсветку при нажатии на телефонах */
+button,
+a,
+[role="button"],
+input,
+.clickable {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Убираем системное выделение при долгом нажатии */
+button,
+[role="button"],
+.clickable {
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
